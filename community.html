@@ -110,9 +110,17 @@
           <p>Drop your email and we'll let you know when the next free AI build session is happening, online or in person. No newsletter, no pitch — just the invitation.</p>
         </div>
         <div class="alerts-form-wrap" aria-live="polite">
-          <form class="alerts-form" id="alerts-form">
+          <form class="alerts-form" id="alerts-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="61e943a4-85b9-42f6-b622-21cdcb1ac6ff" />
+            <input type="hidden" name="subject" value="Community session alert signup" />
+            <input type="hidden" name="from_name" value="Meridian Growth Partners website" />
+            <input type="hidden" name="replyto" value="" />
+            <input type="hidden" name="redirect" value="https://meridiangrowthpartners.llc/thank-you.html?type=session" />
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+
             <label class="field" for="alerts-email"><span>Your email</span><input id="alerts-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required /></label>
             <button class="btn btn-lime" type="submit">Send me the next date <span class="arrow" aria-hidden="true">↗</span></button>
+            <p class="form-error" data-form-error role="alert" hidden>Something went wrong. Please try again, or email <a href="mailto:info@meridiangrowthpartners.llc">info@meridiangrowthpartners.llc</a>.</p>
           </form>
           <p class="alerts-note">Only session invitations. No newsletter. Unsubscribe any time.</p>
           <div class="alerts-success" id="alerts-success" role="status" aria-live="polite" hidden>

@@ -65,7 +65,14 @@
         </div>
 
         <div class="contact-form-card">
-          <form class="contact-form" id="contact-form">
+          <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="61e943a4-85b9-42f6-b622-21cdcb1ac6ff" />
+            <input type="hidden" name="subject" value="New enquiry from meridiangrowthpartners.llc" />
+            <input type="hidden" name="from_name" value="Meridian Growth Partners website" />
+            <input type="hidden" name="replyto" value="" />
+            <input type="hidden" name="redirect" value="https://meridiangrowthpartners.llc/thank-you.html?type=contact" />
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
+
             <div class="form-head"><span class="mono">Start here</span><span class="mono">01 / 01</span></div>
             <h3>Tell us what's taking up your time.</h3>
             <div class="form-row">
@@ -81,6 +88,7 @@
               <label><input type="radio" name="interest" value="Not sure yet" /><span>Not sure yet</span></label>
             </fieldset>
             <button class="btn btn-dark form-submit" type="submit">Let's talk <span class="arrow" aria-hidden="true">↗</span></button>
+            <p class="form-error" data-form-error role="alert" hidden>Something went wrong sending that. Please try again, or email <a href="mailto:info@meridiangrowthpartners.llc">info@meridiangrowthpartners.llc</a>.</p>
             <p class="form-note">The initial conversation is free. We'll reply personally. No sequences, no newsletters.</p>
           </form>
           <div class="form-success" id="form-success" role="status" aria-live="polite" hidden>

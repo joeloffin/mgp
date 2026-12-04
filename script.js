@@ -157,6 +157,8 @@
     contactForm.hidden = false;
     formSuccess.hidden = true;
     contactForm.reset();
+    const formError = contactForm.querySelector('[data-form-error]');
+    if (formError) formError.hidden = true;
   }
 
   function applyIntent(intent) {
@@ -185,33 +187,16 @@
   const incomingIntent = new URLSearchParams(window.location.search).get('intent');
   if (incomingIntent) applyIntent(incomingIntent);
 
-  contactForm?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    if (!contactForm.reportValidity()) return;
-    contactForm.hidden = true;
-    formSuccess.hidden = false;
-    formSuccess.setAttribute('tabindex', '-1');
-    formSuccess.focus({ preventScroll: true });
-  });
-  $('[data-reset-form]')?.addEventListener('click', resetFormView);
-
-  /* ---------- session alerts ---------- */
-  const alertsForm = $('#alerts-form');
-  const alertsSuccess = $('#alerts-success');
-  alertsForm?.addEventListener('submit', (event) => {
-    event.preventDefault();
-    if (!alertsForm.reportValidity()) return;
-    alertsForm.hidden = true;
-    alertsSuccess.hidden = false;
-    alertsSuccess.setAttribute('tabindex', '-1');
-    alertsSuccess.focus({ preventScroll: true });
-  });
-  $('[data-reset-alerts]')?.addEventListener('click', () => {
-    if (!alertsForm || !alertsSuccess) return;
-    alertsForm.hidden = false;
-    alertsSuccess.hidden = true;
-    alertsForm.reset();
-    $('input', alertsForm)?.focus({ preventScroll: true });
+  $$('form[action*="web3forms.com"]').forEach((form) => {
+    const redirect = form.querySelector('input[name="redirect"]');
+    if (!redirect) return;
+    const type = form.id === 'alerts-form' ? 'session' : 'contact';
+    redirect.value = new URL(`thank-you.html?type=${type}`, window.location.href).href;
+    form.addEventListener('submit', () => {
+      const replyto = form.querySelector('input[name="replyto"]');
+      const email = form.elements.email?.value?.trim();
+      if (replyto && email) replyto.value = email;
+    });
   });
 
   /* ---------- work filters ---------- */

@@ -1448,3 +1448,16 @@ h3 { font-family: var(--font-serif); font-weight: 400; }
 @media (max-width: 760px) { .sitemap-grid { grid-template-columns: 1fr; } }
 
 img[src$="social-light.jpg"] { object-position: 72% center; }
+
+/* ---------- form submission states ---------- */
+.form-error { margin-top: 10px; padding: 9px 10px; border: 1px solid rgba(229,71,31,.3); border-radius: 6px; background: rgba(255,220,205,.45); color: var(--ink-soft); font-size: 10.5px; line-height: 1.45; }
+.form-error a { color: var(--orange-deep); }
+.alerts-form .form-error, .session-form .form-error { grid-column: 1 / -1; }
+.alerts .form-error { border-color: rgba(216,242,138,.24); background: rgba(216,242,138,.07); color: rgba(247,241,228,.75); }
+.alerts .form-error a { color: var(--lime); }
+.btn:disabled { opacity: .62; cursor: wait; transform: none; }
+
+
+.thank-you-card { display: flex; flex-direction: column; justify-content: center; }
+.thank-you-card h2 { margin-top: 16px; color: var(--ink); font-size: clamp(2.1rem, 3vw, 2.7rem); line-height: 1.02; letter-spacing: -.05em; }
+.thank-you-card > p:not(.mono) { margin-top: 12px; max-width: 360px; font-size: 13px; line-height: 1.55; color: var(--muted); }

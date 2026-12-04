@@ -60,6 +60,7 @@ Open <http://127.0.0.1:4174>. No build step and no external dependencies.
 - `stories.html` — previous-client and testimonial framework.
 - `contact.html` — dedicated contact page with the brief form and next steps.
 - `404.html` — custom not-found page with a directory of every route.
+- `thank-you.html` — confirmation page after a form submission.
 - `work.html` — selected work with two live case studies.
 - `case-study-loop-travel.html` — The Loop Travel App automation case study.
 - `case-study-district-medical.html` — District Medical Rentals CRM case study.
@@ -70,8 +71,8 @@ Open <http://127.0.0.1:4174>. No build step and no external dependencies.
 - Full-screen mobile menu.
 - Automation task picker with a live “simpler week” summary and count.
 - One-at-a-time FAQ accordion.
-- Contact form with intent preselection (AI systems, content, free consultation or community), success state and reset.
-- Email capture for free AI build-session dates, with confirmation and reset.
+- Contact form with intent preselection (AI systems, content, free consultation or community), posting to Web3Forms.
+- Email capture for free AI build-session dates, posting to Web3Forms.
 - Clickable client quotes that open full case-study breakdowns.
 - Active navigation states on the automation, custom, process and work pages.
 
@@ -83,7 +84,7 @@ This build avoids fake proof:
 - Only the supplied The Loop Travel App and District Medical Rentals logos are used; no invented client marks.
 - The automation lab is labelled **Illustrative**.
 - `info@meridiangrowthpartners.llc` is an assumed contact address; replace it if the real inbox differs.
-- The contact form and community email form are front-end only; connect them to endpoints before launch.
+- The contact form and community email form submit to Web3Forms and redirect to `thank-you.html`. The public access key is intentionally client-side; submissions are delivered to `info@meridiangrowthpartners.llc`.
 
 ## Files
 
@@ -100,11 +101,12 @@ This build avoids fake proof:
 | `stories.html` | Client-story framework |
 | `contact.html` | Contact page and brief form |
 | `404.html` | Connected not-found page |
+| `thank-you.html` | Form confirmation page |
 | `work.html` | Portfolio page |
 | `case-study-loop-travel.html` | The Loop Travel App case study |
 | `case-study-district-medical.html` | District Medical Rentals case study |
 | `styles.css` | Tokens, layout, components, responsive behaviour |
-| `script.js` | Menu, picker, FAQ, form state |
+| `script.js` | Menu, picker, FAQ, form intent and redirects |
 | `DESIGN.md` | Design system and copy rules |
 | `assets/fonts/` | Geist and Geist Mono source files (embedded in CSS) |
 | `assets/photos/` | Local demo photography for the content collages |

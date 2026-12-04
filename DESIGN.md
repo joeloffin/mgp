@@ -267,7 +267,7 @@ Large orange tile with a circular “more time for what matters” orbit. Four s
 Accordion rows with mono index, Geist question at 18px, plus/minus glyph. First answer open by default. Only one open at a time. A sticky left column offers a human next step.
 
 ### Contact band
-Orange full bleed. Large Geist promise in ink with one cream italic phrase. Cream form card with pill interest options, one primary action, and a small privacy-friendly note. The success state replaces the form and names the next step.
+Orange full bleed. Large Geist promise in ink with one cream italic phrase. Cream form card with pill interest options, one primary action, and a small privacy-friendly note. On submit, Web3Forms posts the form and redirects to `thank-you.html`, which names the next step.
 
 ### Client stories
 A paper-soft section with two large forest “client story” cards. Each quote links to a full case-study page. The two approved stories are The Loop Travel App and District Medical Rentals; the remaining work slots are explicitly marked. Do not invent additional client proof.
@@ -329,5 +329,5 @@ A case-study page opens with the split `subpage-hero`: client name on the left, 
 - Fonts are self-hosted/embedded; no external runtime requests.
 - The agency name is Meridian Growth Partners. The two-ring brand mark remains a placeholder until a final logo is supplied.
 - The contact email `info@meridiangrowthpartners.llc` is assumed; replace it if the real inbox differs.
-- The contact form is a front-end demonstration; connect it to a form endpoint before launch.
+- Contact and community forms post to Web3Forms and redirect to `thank-you.html`; the access key is public by design. The contact page previously held a front-end-only demonstration.
 - Work cards link directly to the two approved case studies. Do not add placeholder project cards.
