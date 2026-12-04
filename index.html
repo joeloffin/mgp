@@ -1,907 +1,586 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meridian Growth Partners — Business Development & Growth Advisory</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --ink: #11110f;
-      --ink-mid: #4a4642;
-      --ink-light: #8f8a82;
-      --paper: #fbfaf7;
-      --cream: #f3efe6;
-      --rule: #e6e0d6;
-      --red-deep: #8B1E1E;   /* deep, muted burgundy red */
-      --red-muted: #C74C4C;  /* restrained accent use */
-      --red: #8B1E1E;        /* refined brass red */
-      --red-light: #EAD7AE;
-      --paper-92: rgba(251,250,247,0.92);
-      --paper-60: rgba(251,250,247,0.6);
-      --paper-55: rgba(251,250,247,0.55);
-      --paper-50: rgba(251,250,247,0.5);
-      --paper-40: rgba(251,250,247,0.4);
-      --paper-25: rgba(251,250,247,0.25);
-      --paper-08: rgba(251,250,247,0.08);
-      --red-30: rgba(194,161,90,0.3);
- 
-    
- 
-      --font-display: 'Cormorant Garamond', serif;
-      --font-body: 'DM Sans', sans-serif;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: var(--font-body);
-      background: var(--paper);
-      color: var(--ink);
-      font-size: 15px;
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    /* ── NAV ── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 1.25rem 4rem;
-      background: var(--red-deep);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--red-muted);
-    }
-
-    .nav-logo {
-      font-family: var(--font-display);
-      font-size: 1.35rem;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: var(--paper);
-      text-decoration: none;
-    }
-
-    .nav-logo span {
-      color: var(--red-light);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 2.5rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--paper);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .nav-links a:hover { color: var(--red-light); }
-
-    .nav-cta {
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 0.6rem 1.5rem;
-      border: 1px solid var(--paper);
-      color: var(--paper);
-      text-decoration: none;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .nav-cta:hover { background: var(--paper); color: var(--red-deep); }
-
-    /* ── HERO ── */
-    .hero {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 10rem 4rem 6rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-video-wrap {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .hero-video-wrap iframe {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      /* Keep 16:9 but always overfill the container */
-      width: 177.78vh;
-      height: 56.25vw;
-      min-width: 100%;
-      min-height: 100%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      border: 0;
-    }
-
-    .hero-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(8, 7, 6, 0.65);
-      z-index: 1;
-    }
-
-    .hero-eyebrow {
-      font-size: 0.72rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--red-light);
-      margin-bottom: 2rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-eyebrow::before {
-      content: '';
-      display: block;
-      width: 2rem;
-      height: 1px;
-      background: var(--red-light);
-    }
-
-    .hero-headline {
-      font-family: var(--font-display);
-      font-size: clamp(3.5rem, 7vw, 6.5rem);
-      font-weight: 300;
-      line-height: 1.05;
-      letter-spacing: -0.01em;
-      max-width: 14ch;
-      margin-bottom: 2.5rem;
-      color: var(--paper);
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-headline em {
-      font-style: italic;
-      color: var(--red-light);
-    }
-
-    .hero-sub {
-      font-size: 1rem;
-      color: var(--paper-60);
-      max-width: 44ch;
-      line-height: 1.75;
-      margin-bottom: 3.5rem;
-      font-weight: 300;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      gap: 2rem;
-      position: relative;
-      z-index: 2;
-    }
-
-    .btn-primary {
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 1rem 2.5rem;
-      background: var(--red-deep);
-      color: var(--paper);
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-
-    .btn-primary:hover { background: var(--red-muted); }
-
-    .btn-secondary {
-      font-size: 0.8rem;
-      letter-spacing: 0.08em;
-      color: var(--paper-60);
-      text-decoration: none;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      transition: color 0.2s;
-    }
-
-    .btn-secondary:hover { color: var(--paper); }
-
-    .btn-secondary::after {
-      content: '→';
-      transition: transform 0.2s;
-    }
-
-    .btn-secondary:hover::after { transform: translateX(4px); }
-
-    .hero-rule {
-      position: absolute;
-      right: 4rem;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.35rem;
-      z-index: 2;
-    }
-
-    .hero-stat {
-      text-align: right;
-    }
-
-    .hero-stat-num {
-      font-family: var(--font-display);
-      font-size: 3.5rem;
-      font-weight: 300;
-      line-height: 1;
-      color: var(--paper);
-    }
-
-    .hero-stat-label {
-      font-size: 0.7rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--paper-50);
-      margin-top: 0.15rem;
-    }
-
-    .hero-divider {
-      width: 1px;
-      height: 3rem;
-      background: var(--paper-25);
-      margin: 0.5rem auto;
-    }
-
-    /* ── MARQUEE ── */
-    .marquee-wrap {
-      overflow: hidden;
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-      padding: 1rem 0;
-      background: var(--cream);
-    }
-
-    .marquee-track {
-      display: flex;
-      gap: 3rem;
-      animation: marquee 28s linear infinite;
-      white-space: nowrap;
-    }
-
-    .marquee-item {
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ink-light);
-      display: flex;
-      align-items: center;
-      gap: 3rem;
-      flex-shrink: 0;
-    }
-
-    .marquee-dot {
-      width: 4px;
-      height: 4px;
-      background: var(--red);
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    @keyframes marquee {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
-
-    /* ── SECTION BASE ── */
-    section { padding: 7rem 4rem; }
-
-    .section-label {
-      font-size: 0.7rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--red);
-      margin-bottom: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-
-    .section-label::before {
-      content: '';
-      display: block;
-      width: 1.5rem;
-      height: 1px;
-      background: var(--red);
-    }
-
-    .section-heading {
-      font-family: var(--font-display);
-      font-size: clamp(2.2rem, 4vw, 3.5rem);
-      font-weight: 300;
-      line-height: 1.1;
-      letter-spacing: -0.01em;
-      color: var(--ink);
-    }
-
-    .section-heading em {
-      font-style: italic;
-      color: var(--red);
-    }
-
-    /* ── SERVICES ── */
-    .services { background: var(--paper); }
-
-    .services-top {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      margin-bottom: 5rem;
-      gap: 2rem;
-    }
-
-    .services-intro {
-      font-size: 0.95rem;
-      color: var(--ink-mid);
-      max-width: 38ch;
-      font-weight: 300;
-      line-height: 1.8;
-    }
-
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-      border: 1px solid var(--rule);
-    }
-
-    .service-card {
-      padding: 2.5rem;
-      border-right: 1px solid var(--rule);
-      position: relative;
-      overflow: hidden;
-      transition: background 0.3s;
-    }
-
-    .service-card:last-child { border-right: none; }
-
-    .service-card:hover { background: var(--cream); }
-
-    .service-num {
-      font-family: var(--font-display);
-      font-size: 0.85rem;
-      color: var(--red);
-      margin-bottom: 2rem;
-      letter-spacing: 0.05em;
-    }
-
-    .service-title {
-      font-family: var(--font-display);
-      font-size: 1.6rem;
-      font-weight: 400;
-      line-height: 1.2;
-      margin-bottom: 1.25rem;
-      color: var(--ink);
-    }
-
-    .service-body {
-      font-size: 0.88rem;
-      color: var(--ink-mid);
-      line-height: 1.75;
-      font-weight: 300;
-    }
-
-    .service-arrow {
-      position: absolute;
-      bottom: 2rem;
-      right: 2rem;
-      font-size: 1.1rem;
-      color: var(--red);
-      opacity: 0;
-      transition: opacity 0.3s, transform 0.3s;
-    }
-
-    .service-card:hover .service-arrow {
-      opacity: 1;
-      transform: translate(4px, -4px);
-    }
-
-    /* ── PROCESS ── */
-    .process {
-      background: var(--ink);
-      color: var(--paper);
-    }
-
-    .process .section-label { color: var(--red-light); }
-    .process .section-label::before { background: var(--red-light); }
-    .process .section-heading { color: var(--paper); }
-
-    .process-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0;
-      margin-top: 5rem;
-    }
-
-    .process-step {
-      padding: 3rem;
-      border: 1px solid var(--paper-08);
-      position: relative;
-    }
-
-    .process-step-num {
-      font-family: var(--font-display);
-      font-size: 4rem;
-      font-weight: 300;
-      color: var(--paper-08);
-      line-height: 1;
-      margin-bottom: 1.5rem;
-    }
-
-    .process-step-title {
-      font-family: var(--font-display);
-      font-size: 1.5rem;
-      font-weight: 400;
-      color: var(--paper);
-      margin-bottom: 1rem;
-    }
-
-    .process-step-body {
-      font-size: 0.88rem;
-      color: var(--paper-55);
-      line-height: 1.8;
-      font-weight: 300;
-    }
-
-    .process-step-tag {
-      display: inline-block;
-      margin-bottom: 1rem;
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--red-light);
-      border: 1px solid var(--red-30);
-      padding: 0.3rem 0.75rem;
-    }
-
-    /* ── RESULTS ── */
-    .results {
-      background: var(--cream);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6rem;
-      align-items: center;
-    }
-
-    .results-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2px;
-    }
-
-    .stat-box {
-      background: var(--paper);
-      padding: 2.5rem 2rem;
-    }
-
-    .stat-box-num {
-      font-family: var(--font-display);
-      font-size: 3.2rem;
-      font-weight: 300;
-      color: var(--ink);
-      line-height: 1;
-      margin-bottom: 0.5rem;
-    }
-
-    .stat-box-num span {
-      color: var(--red);
-    }
-
-    .stat-box-label {
-      font-size: 0.75rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-light);
-    }
-
-    /* ── TESTIMONIAL ── */
-    .testimonials {
-      background: var(--paper);
-      padding: 7rem 4rem;
-    }
-
-    .testimonials-inner {
-      max-width: 900px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .testimonials-inner .section-label {
-      justify-content: center;
-    }
-
-    .testimonials-inner .section-label::before {
-      display: none;
-    }
-
-    blockquote {
-      font-family: var(--font-display);
-      font-size: clamp(1.4rem, 3vw, 2.1rem);
-      font-weight: 300;
-      font-style: italic;
-      line-height: 1.5;
-      color: var(--ink);
-      margin: 2.5rem 0;
-    }
-
-    .quote-author {
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--ink-light);
-    }
-
-    .quote-rule {
-      width: 3rem;
-      height: 1px;
-      background: var(--red);
-      margin: 1.5rem auto;
-    }
-
-    /* ── CTA ── */
-    .cta {
-      background: var(--ink);
-      color: var(--paper);
-      text-align: center;
-      padding: 8rem 4rem;
-    }
-
-    .cta .section-label { color: var(--red-light); justify-content: center; }
-    .cta .section-label::before { display: none; }
-    .cta .section-heading { color: var(--paper); text-align: center; margin-bottom: 1.5rem; }
-
-    .cta-sub {
-      font-size: 0.95rem;
-      color: var(--paper-50);
-      max-width: 44ch;
-      margin: 0 auto 3rem;
-      font-weight: 300;
-    }
-
-    .cta-actions {
-      display: flex;
-      gap: 1.5rem;
-      justify-content: center;
-    }
-
-    .btn-light {
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 1rem 2.5rem;
-      background: var(--red-deep);
-      color: var(--paper);
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-
-    .btn-light:hover { background: var(--red-muted); }
-
-    .btn-outline-light {
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 1rem 2.5rem;
-      border: 1px solid var(--red-deep);
-      color: var(--red-light);
-      text-decoration: none;
-      transition: border-color 0.2s, color 0.2s;
-    }
-
-    .btn-outline-light:hover { border-color: var(--red-muted); color: var(--paper); }
-
-    /* ── FOOTER ── */
-    footer {
-      background: var(--ink);
-      border-top: 1px solid var(--paper-08);
-      padding: 3rem 4rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .footer-logo {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      color: var(--paper);
-      text-decoration: none;
-    }
-
-    .footer-logo span { color: var(--red); }
-
-    .footer-links {
-      display: flex;
-      gap: 2rem;
-      list-style: none;
-    }
-
-    .footer-links a {
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--paper-40);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .footer-links a:hover { color: var(--paper); }
-
-    .footer-copy {
-      font-size: 0.72rem;
-      color: var(--paper-25);
-      letter-spacing: 0.05em;
-    }
-
-    /* ── ANIMATIONS ── */
-    .fade-up {
-      opacity: 0;
-      transform: translateY(24px);
-      animation: fadeUp 0.7s ease forwards;
-    }
-
-    @keyframes fadeUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .delay-1 { animation-delay: 0.15s; }
-    .delay-2 { animation-delay: 0.3s; }
-    .delay-3 { animation-delay: 0.45s; }
-    .delay-4 { animation-delay: 0.6s; }
-
-    @media (max-width: 900px) {
-      nav { padding: 1rem 1.5rem; }
-      .nav-links { display: none; }
-      section, .hero { padding: 5rem 1.5rem; }
-      .hero-rule { display: none; }
-      .services-top { flex-direction: column; align-items: flex-start; }
-      .services-grid { grid-template-columns: 1fr; }
-      .service-card { border-right: none; border-bottom: 1px solid var(--rule); }
-      .process-grid { grid-template-columns: 1fr; }
-      .results { grid-template-columns: 1fr; }
-      footer { flex-direction: column; gap: 1.5rem; text-align: center; }
-      .footer-links { flex-wrap: wrap; justify-content: center; }
-      .cta-actions { flex-direction: column; align-items: center; }
-    }
-  </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="AI systems that handle the busywork and content that brings in customers. Practical automation and social media for small and growing businesses." />
+  <meta name="theme-color" content="#f3efe5" />
+  <meta property="og:title" content="You run your business. We'll simplify everything behind it." />
+  <meta property="og:description" content="AI systems that handle the busywork. Content that brings in customers. More time to focus on what you do best." />
+  <meta property="og:site_name" content="Meridian Growth Partners" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="preview/desktop.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>AI systems &amp; content for growing businesses — Meridian Growth Partners</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body id="top" data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-grain" aria-hidden="true"></div>
 
-  <!-- NAV -->
-  <nav>
-    <a href="#" class="nav-logo">Meridian Growth Partners</a>
-    <ul class="nav-links">
-      <li><a href="#services">Services</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#results">Results</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <a href="https://calendly.com/offin-joel/30min" class="nav-cta">Schedule a Call</a>
-  </nav>
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-video-wrap">
-      <iframe
-        src="https://player.vimeo.com/video/1189126922?background=1&autoplay=1&loop=1&muted=1"
-        allow="autoplay; fullscreen"
-        title="Hero background video">
-      </iframe>
+  <header class="site-header">
+    <a class="brand" href="services.html" aria-label="Meridian Growth Partners — What we do">
+      <svg class="brand-mark" viewBox="0 0 38 24" fill="none" aria-hidden="true"><rect x="1" y="3" width="22" height="18" rx="9" stroke="currentColor" stroke-width="1.6"/><rect x="15" y="3" width="22" height="18" rx="9" stroke="var(--orange)" stroke-width="1.6"/><circle cx="19" cy="12" r="3" fill="var(--lime)"/></svg>
+      <span class="brand-name">Meridian Growth Partners</span>
+    </a>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="services.html">What we do</a>
+      <a href="automation.html">Automation</a>
+      <a href="custom.html">Custom</a>
+      <a href="process.html">Process</a>
+      <a href="community.html">Community</a>
+      <a href="work.html">Work</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-dark btn-small" href="contact.html">Let's talk <span class="arrow" aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
-    <div class="hero-overlay"></div>
+  </header>
 
-    <div class="hero-eyebrow fade-up">Business Development & Growth Advisory</div>
-    <h1 class="hero-headline fade-up delay-1">
-      We build the <em>growth engine</em> your company deserves.
-    </h1>
-    <p class="hero-sub fade-up delay-2">
-      Meridian Growth Partners specializes in strategic business development with the sole goal of helping our partners grow.
-    </p>
-    <div class="hero-actions fade-up delay-3">
-      <a href="https://calendly.com/offin-joel/30min" class="btn-primary">Start the Conversation</a>
-      <a href="#services" class="btn-secondary">See What We Do</a>
-    </div>
-
-    <div class="hero-rule fade-up delay-4">
-      <div class="hero-stat">
-        <div class="hero-stat-num">2×</div>
-        <div class="hero-stat-label">Average Revenue Multiple</div>
-      </div>
-      <div class="hero-divider"></div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">180+</div>
-        <div class="hero-stat-label">Engagements Completed</div>
-      </div>
-      <div class="hero-divider"></div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">7</div>
-        <div class="hero-stat-label">Years of Practice</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MARQUEE -->
-  <div class="marquee-wrap">
-    <div class="marquee-track">
-      <span class="marquee-item">Revenue Operations <span class="marquee-dot"></span> Partnership Strategy <span class="marquee-dot"></span> Market Expansion <span class="marquee-dot"></span> AI Automation <span class="marquee-dot"></span> Pipeline Development <span class="marquee-dot"></span> Go-to-Market Strategy <span class="marquee-dot"></span> Sales Enablement <span class="marquee-dot"></span> Business Intelligence</span>
-      <span class="marquee-item">Revenue Operations <span class="marquee-dot"></span> Partnership Strategy <span class="marquee-dot"></span> Market Expansion <span class="marquee-dot"></span> AI Automation <span class="marquee-dot"></span> Pipeline Development <span class="marquee-dot"></span> Go-to-Market Strategy <span class="marquee-dot"></span> Sales Enablement <span class="marquee-dot"></span> Business Intelligence</span>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="services.html">What we do <span>01</span></a>
+      <a href="automation.html">Automation <span>02</span></a>
+      <a href="custom.html">Custom <span>03</span></a>
+      <a href="process.html">Process <span>04</span></a>
+      <a href="community.html">Community <span>05</span></a>
+      <a href="work.html">Work <span>06</span></a>
+    </nav>
+    <div class="mobile-subnav"><span class="mono">More</span><a href="who.html">Who we work with</a><a href="why.html">Why us</a><a href="stories.html">Client stories</a></div>
+    <div class="mobile-menu-foot">
+      <a class="btn btn-dark" href="contact.html">Let's talk <span class="arrow" aria-hidden="true">↗</span></a>
+      <p class="mono">AI systems + content<br />One practical partner.</p>
     </div>
   </div>
 
-  <!-- SERVICES -->
-  <section id="services" class="services">
-    <div class="services-top">
-      <div>
-        <div class="section-label">Our Services</div>
-        <h2 class="section-heading">What we <em>deliver</em></h2>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>AI systems + content. One practical partner.</p>
+        <h1 id="hero-title">You run your business.<br />We'll <em>simplify</em><br />everything behind it.</h1>
+        <p class="hero-lede">AI systems that handle the busywork. Content that brings in customers. More time to focus on what you do best.</p>
+        <div class="hero-actions">
+          <a class="btn btn-dark" href="contact.html">Let's talk <span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="text-link" href="services.html">See what we do <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <p class="services-intro">
-        We work hands-on to design and execute growth strategies across AI, digital presence, partnerships, and go-to-market. Every engagement is built to drive measurable business outcomes and not just ideas.
-      </p>
+
+      <div class="hero-stage" role="img" aria-label="An illustration of a business workflow: invoices, contracts, follow-ups and content requests handled automatically, next to a scheduled social media post.">
+        <div class="stage-disc" aria-hidden="true"></div>
+        <div class="stage-grid" aria-hidden="true"></div>
+        <div class="stage-arc" aria-hidden="true"></div>
+
+        <article class="ops-card">
+          <div class="panel-top">
+            <span class="panel-label"><span class="status-dot"></span>AI for your processes</span>
+            <span class="panel-time">09:42</span>
+          </div>
+          <div class="ops-date">Tuesday, 12 March</div>
+          <ul class="task-list">
+            <li class="is-done">
+              <span class="check" aria-hidden="true"></span>
+              <div><strong>Invoice #0148 sent</strong><span>Payment reminder queued</span></div>
+              <small>09:02</small>
+            </li>
+            <li class="is-done">
+              <span class="check" aria-hidden="true"></span>
+              <div><strong>Contract prepared</strong><span>New customer · e-signed</span></div>
+              <small>09:16</small>
+            </li>
+            <li class="is-done">
+              <span class="check" aria-hidden="true"></span>
+              <div><strong>Follow-up scheduled</strong><span>Three days after booking</span></div>
+              <small>09:21</small>
+            </li>
+            <li class="is-doing">
+              <span class="spinner" aria-hidden="true"></span>
+              <div><strong>Review request</strong><span>Goes out when the job closes</span></div>
+              <small>Next</small>
+            </li>
+          </ul>
+          <div class="ops-foot">
+            <span><i class="pulse-dot"></i>Running quietly</span>
+            <span class="mono">Example flow</span>
+          </div>
+        </article>
+
+        <article class="content-card">
+          <div class="content-top">
+            <span class="panel-label">Content for new growth</span>
+            <span class="mono">This week</span>
+          </div>
+          <div class="reel-collage">
+            <figure class="reel-main">
+              <img src="assets/photos/social-selfie.jpg" alt="Woman taking a selfie at an outdoor cafe" />
+              <span class="reel-label">Reel · 0:24</span>
+              <figcaption class="reel-copy"><span class="reel-kicker">Behind the business</span><strong class="reel-title">A day in the life.</strong></figcaption>
+            </figure>
+            <figure class="reel-thumb">
+              <img src="assets/photos/social-flatlay.jpg" alt="Coffee, camera and phone flat lay" />
+              <figcaption><span>This week</span></figcaption>
+            </figure>
+            <figure class="reel-thumb">
+              <img src="assets/photos/social-light.jpg" alt="Woman filming with a ring light" />
+              <figcaption><span>Behind the business</span></figcaption>
+            </figure>
+          </div>
+          <div class="content-caption">
+            <span>3 posts scheduled</span>
+            <span class="content-days" aria-hidden="true"><i>M</i><i>T</i><i class="on">W</i><i class="on">T</i><i>F</i></span>
+          </div>
+        </article>
+
+        <p class="stage-caption">Illustrative workflow — built around your tools and your team.</p>
+      </div>
+    </section>
+
+    <div class="marquee-band" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Invoices</span><i>✳</i><span>Follow-ups</span><i>✳</i><span>Contracts</span><i>✳</i><span>Bookings</span><i>✳</i><span>Content</span><i>✳</i><span>Reviews</span><i>✳</i><span>Reporting</span><i>✳</i><span>Video</span><i>✳</i>
+        <span>Invoices</span><i>✳</i><span>Follow-ups</span><i>✳</i><span>Contracts</span><i>✳</i><span>Bookings</span><i>✳</i><span>Content</span><i>✳</i><span>Reviews</span><i>✳</i><span>Reporting</span><i>✳</i><span>Video</span><i>✳</i>
+      </div>
     </div>
 
-    <div class="services-grid">
+    <section class="section wrap services" id="services" aria-labelledby="services-title">
+      <div class="section-head">
+        <p class="kicker"><span>01</span>What we do</p>
+        <h2 id="services-title">AI systems + content for a <em>better business.</em></h2>
+        <p class="section-intro">One side keeps the work moving. The other makes sure people know you exist. You shouldn't have to choose between them.</p>
+      </div>
 
-      <div class="service-card">
-        <div class="service-num">01</div>
-        <h3 class="service-title">AI & Automation Systems</h3>
-        <p class="service-body">We identify where AI can actually improve your business and then implement it. From lead qualification and customer support to internal workflows and sales automation, we set up practical AI systems that save time and increase output.</p>
-        <div class="service-arrow">↗</div>
+      <div class="pillar-grid">
+        <article class="pillar pillar-systems">
+          <div class="pillar-top"><span class="pillar-no">01</span><span class="pillar-label">AI for your processes</span><svg class="pillar-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h9M5 16h14M5 24h7"/><circle cx="24" cy="8" r="3"/><circle cx="24" cy="16" r="3"/><circle cx="24" cy="24" r="3"/></svg></div>
+          <h3>Stop spending hours on things that can happen automatically.</h3>
+          <p>Invoices, contracts, follow-ups, bookings, reminders, reporting. The work that keeps a business running — but doesn't need to keep you busy.</p>
+          <ul class="tag-list">
+            <li>Automated invoicing</li><li>CRM &amp; customer records</li><li>Contracts</li><li>Follow-ups</li><li>Scheduling</li><li>Custom AI workflows</li>
+          </ul>
+          <div class="pillar-foot">
+            <a class="text-link" href="automation.html">See how we automate <span aria-hidden="true">↗</span></a>
+            <div class="mini-flow" aria-hidden="true"><span>Enquiry</span><i>→</i><span>Contract</span><i>→</i><span>Invoice</span><i>→</i><span>Done</span></div>
+          </div>
+        </article>
+
+        <article class="pillar pillar-content">
+          <div class="pillar-top"><span class="pillar-no">02</span><span class="pillar-label">Content for new growth</span><svg class="pillar-icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="7" width="22" height="18" rx="3"/><path d="m14 13 5 3.5-5 3.5v-7Z"/></svg></div>
+          <h3>Give people a reason to discover your business.</h3>
+          <p>A great business still needs to be found. We turn what makes yours worth choosing into video and social content people actually watch.</p>
+          <ul class="tag-list">
+            <li>Short-form video</li><li>Content strategy</li><li>Editing &amp; repurposing</li><li>Content calendars</li><li>Business storytelling</li><li>Lead-focused content</li><li>Instagram · TikTok · Facebook</li>
+          </ul>
+          <div class="pillar-foot">
+            <a class="text-link" href="contact.html?intent=content" data-intent="content">Talk about content <span aria-hidden="true">↗</span></a>
+            <div class="mini-reels" aria-hidden="true"><span></span><span></span><span></span></div>
+          </div>
+        </article>
       </div>
-      <div class="service-card">
-        <div class="service-num">02</div>
-        <h3 class="service-title">Digital Presence & Conversion</h3>
-        <p class="service-body">We upgrade how your business shows up online. Websites, landing pages, SEO foundations, and conversion flows that are all built to turn traffic into customers.</p>
-        <div class="service-arrow">↗</div>
+
+      <div class="bridge">
+        <div><span class="mono">The back office</span><strong>Less admin. Fewer loose ends.</strong></div>
+        <div class="bridge-mark" aria-hidden="true"><span></span><span></span></div>
+        <div><span class="mono">The front door</span><strong>More visibility. More demand.</strong></div>
+        <p>Different work. Same outcome: a business that runs better — and gets noticed. We connect both sides under one roof.</p>
       </div>
-      <div class="service-card">
-        <div class="service-num">03</div>
-        <h3 class="service-title">Go-To-Market & Revenue Ops</h3>
-        <p class="service-body">We design and operationalize your growth strategy. Positioning, channels, messaging, and funnel structure align into a clear system that consistently drives pipeline and revenue.</p>
-        <div class="service-arrow">↗</div>
+
+      <figure class="pull-quote">
+        <blockquote><p>We don't just recommend AI tools. We help you implement systems that actually work within your business.</p></blockquote>
+        <figcaption class="mono">Our approach</figcaption>
+      </figure>
+      <div class="section-more"><a class="text-link" href="services.html">See both services in detail <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="automate" id="automate" aria-labelledby="automate-title">
+      <div class="wrap">
+        <div class="automate-head">
+          <div>
+            <p class="kicker kicker-light"><span>02</span>The busywork audit</p>
+            <h2 id="automate-title">Imagine what you could get done if the busywork <em>handled itself.</em></h2>
+          </div>
+          <p>How much time goes into sending invoices, chasing payments, managing contracts, scheduling deliveries and following up? What if more of it happened with a click — or quietly in the background?</p>
+        </div>
+
+        <div class="automation-lab">
+          <div class="task-picker">
+            <div class="picker-top"><span class="mono">Pick what sounds familiar</span><span class="picker-hint">Select any</span></div>
+            <div class="chips" id="automation-chips" role="group" aria-label="Choose tasks to automate">
+              <button class="chip is-on" type="button" data-task="invoices" aria-pressed="true"><span class="chip-plus"></span>Invoices &amp; payment reminders</button>
+              <button class="chip is-on" type="button" data-task="contracts" aria-pressed="true"><span class="chip-plus"></span>Contracts &amp; documents</button>
+              <button class="chip is-on" type="button" data-task="followups" aria-pressed="true"><span class="chip-plus"></span>Customer follow-ups</button>
+              <button class="chip" type="button" data-task="scheduling" aria-pressed="false"><span class="chip-plus"></span>Appointment scheduling</button>
+              <button class="chip" type="button" data-task="delivery" aria-pressed="false"><span class="chip-plus"></span>Delivery &amp; pickup updates</button>
+              <button class="chip is-on" type="button" data-task="reviews" aria-pressed="true"><span class="chip-plus"></span>Review requests</button>
+              <button class="chip" type="button" data-task="support" aria-pressed="false"><span class="chip-plus"></span>Customer support</button>
+              <button class="chip" type="button" data-task="inventory" aria-pressed="false"><span class="chip-plus"></span>Inventory &amp; availability</button>
+              <button class="chip" type="button" data-task="reporting" aria-pressed="false"><span class="chip-plus"></span>Reporting &amp; admin</button>
+              <button class="chip" type="button" data-task="tools" aria-pressed="false"><span class="chip-plus"></span>Connecting your tools</button>
+              <button class="chip" type="button" data-task="custom" aria-pressed="false"><span class="chip-plus"></span>Custom AI workflows</button>
+            </div>
+            <p class="picker-note"><span>✳</span> These are examples of what we can build. Every system is scoped around your business.</p>
+            <div class="lab-foot"><span class="mono">Start small</span><p>One workflow first. Then we connect the next.</p><div class="lab-flow" aria-hidden="true"><i></i><i></i><i></i></div></div>
+          </div>
+
+          <aside class="workflow-card" aria-live="polite">
+            <div class="workflow-top"><span class="mono">Your simpler week</span><span class="workflow-status"><i></i>Illustrative</span></div>
+            <div class="workflow-count"><strong id="task-count">04</strong><span>tasks off your plate</span></div>
+            <div class="workflow-list" id="workflow-list"></div>
+            <div class="workflow-empty" id="workflow-empty" hidden>Choose a task to see the kind of system we'd build.</div>
+            <div class="workflow-flow" aria-hidden="true">
+              <span class="flow-node">Enquiry</span><i></i><span class="flow-node">Handled</span><i></i><span class="flow-node">Customer</span><i></i><span class="flow-node is-end">Review</span>
+            </div>
+            <a class="btn btn-lime" href="contact.html?intent=automation" data-intent="automation">Scope this for my business <span class="arrow" aria-hidden="true">↗</span></a>
+          </aside>
+        </div>
+
+        <div class="compare">
+          <div class="compare-head"><p class="kicker kicker-light"><span>Before / after</span>A week that feels lighter</p><p class="mono">Same business. Less manual.</p></div>
+          <div class="compare-grid">
+            <div class="compare-card compare-old">
+              <p class="mono">Without automation</p>
+              <ul><li>Invoices created one by one</li><li>Contracts hunted down</li><li>Payment reminders remembered</li><li>Pickups coordinated by text</li><li>Reviews requested when there's time</li><li>Everything kept in a spreadsheet</li></ul>
+            </div>
+            <div class="compare-arrow" aria-hidden="true">→</div>
+            <div class="compare-card compare-new">
+              <p class="mono">With automation</p>
+              <ul><li>Invoices generated in one flow</li><li>Contracts sent and stored</li><li>Balances tracked in one place</li><li>Customers kept in the loop</li><li>Reviews requested after every job</li><li>One view of what needs attention</li></ul>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="service-card">
-        <div class="service-num">04</div>
-        <h3 class="service-title">Partnerships & Expansion</h3>
-        <p class="service-body">We help you grow through the right relationships. From B2B partnerships to acquisition strategy and deal sourcing, we identify and execute opportunities that unlock new revenue streams.</p>
-        <div class="service-arrow">↗</div>
+    </section>
+
+
+    <section class="custom" id="custom" aria-labelledby="custom-title">
+      <div class="wrap">
+        <div class="custom-head">
+          <div>
+            <p class="kicker"><span>03</span>Flexible, custom solutions</p>
+            <h2 id="custom-title">You don't need everything. You just need <em>the right things.</em></h2>
+          </div>
+          <div class="custom-copy">
+            <p>Maybe you already have a CRM. Maybe you're already posting consistently on social media. Maybe your business processes are working just fine, but you know there's room to improve.</p>
+            <p>We don't believe in one-size-fits-all packages. We look at what's already working, identify opportunities and figure out where we can actually add value.</p>
+            <p class="custom-bottomline"><span class="mono">The bottom line</span>Sometimes that means building something new. Other times, it means improving what you already have.</p>
+          </div>
+        </div>
+
+        <div class="custom-cards" aria-label="How we build on what you already have">
+          <article class="custom-card">
+            <div class="cc-top"><span class="cc-no">01</span><span class="mono">Already have</span></div>
+            <h3>A CRM</h3>
+            <p>We look at your current setup and find where customer communication, follow-ups and admin can happen automatically.</p>
+            <div class="cc-next"><span aria-hidden="true">→</span><div><span class="mono">What we'd improve</span><strong>More consistent follow-up</strong></div></div>
+          </article>
+          <article class="custom-card">
+            <div class="cc-top"><span class="cc-no">02</span><span class="mono">Already doing</span></div>
+            <h3>Social content</h3>
+            <p>We analyze your existing posts to see what's performing best, then help you create more of what your audience responds to.</p>
+            <div class="cc-next"><span aria-hidden="true">→</span><div><span class="mono">What we'd improve</span><strong>Smarter content decisions</strong></div></div>
+          </article>
+          <article class="custom-card">
+            <div class="cc-top"><span class="cc-no">03</span><span class="mono">Already using</span></div>
+            <h3>Business workflows</h3>
+            <p>We evaluate what's working today and find ways to make the handoffs, admin and repeated steps faster.</p>
+            <div class="cc-next"><span aria-hidden="true">→</span><div><span class="mono">What we'd improve</span><strong>Less friction, fewer steps</strong></div></div>
+          </article>
+          <article class="custom-card">
+            <div class="cc-top"><span class="cc-no">04</span><span class="mono">Already have</span></div>
+            <h3>A content strategy</h3>
+            <p>We refine it with performance data and a clearer production rhythm, so the content you make keeps getting sharper.</p>
+            <div class="cc-next"><span aria-hidden="true">→</span><div><span class="mono">What we'd improve</span><strong>A strategy that learns</strong></div></div>
+          </article>
+        </div>
+
+        <div class="scratch-note">
+          <span class="mono">Starting from scratch?</span>
+          <p>That's fine too. We'll build the first useful thing, prove it works and decide what comes next. <a class="text-link" href="contact.html?intent=notsure" data-intent="notsure">Talk it through <span aria-hidden="true">↗</span></a></p>
+        </div>
+
+        <div class="free-consult">
+          <div class="free-copy">
+            <p class="kicker kicker-light"><span>Initial consultation is free</span></p>
+            <h3>No pressure.<br /><em>Just a conversation.</em></h3>
+            <p>Not sure what your business could benefit from? That's completely fine. We'll learn about your business, look at what you're currently doing and share a few ideas about where AI, automation or content could help.</p>
+            <p class="free-small">Sometimes all you need is a fresh perspective and a few good ideas.</p>
+          </div>
+          <div class="free-offer">
+            <div class="free-stamp"><span>Free</span><small>initial<br />consultation</small></div>
+            <p>No obligation. No pressure to commit. Just a useful conversation.</p>
+            <a class="btn btn-lime" href="contact.html?intent=notsure" data-intent="notsure">Let's talk about your business <span class="arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </div>
-      <div class="service-card">
-        <div class="service-num">05</div>
-        <h3 class="service-title">Strategic Growth Advisory</h3>
-        <p class="service-body">We act as an embedded partner in your business. Whether you're refining your offer, entering new markets, or scaling operations, we provide hands-on guidance focused on real, measurable growth.</p>
-        <div class="service-arrow">↗</div>
+    </section>
+
+    <section class="section wrap process" id="process" aria-labelledby="process-title">
+      <div class="section-head">
+        <p class="kicker"><span>04</span>How it works</p>
+        <h2 id="process-title">Getting started is <em>easier than you think.</em></h2>
+        <p class="section-intro">No technical homework. No long discovery deck. We start with a conversation about your business and take it from there.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step"><span class="step-no">01</span><div><p class="mono">Start here</p><h3>Let's talk.</h3><p>We learn how your business runs, what takes up the most time and what you'd like to stop doing manually.</p></div></article>
+        <article class="step"><span class="step-no">02</span><div><p class="mono">Find the leverage</p><h3>Find opportunities.</h3><p>We identify where automation, better systems or content could make the biggest practical difference.</p></div></article>
+        <article class="step"><span class="step-no">03</span><div><p class="mono">Make it real</p><h3>Build &amp; grow.</h3><p>We build the solution, help your team get comfortable with it and keep improving it as your business changes.</p></div></article>
+      </div>
+
+      <div class="process-foot">
+        <p><span class="check" aria-hidden="true"></span>You don't need to understand the technical side. That's ours to handle.</p>
+        <a class="text-link" href="contact.html">Start with a conversation <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="who" id="who" aria-labelledby="who-title">
+      <div class="wrap">
+        <div class="who-head">
+          <div>
+            <p class="kicker"><span>05</span>Who we work with</p>
+            <h2 id="who-title">Built for businesses that want to <em>work smarter.</em></h2>
+          </div>
+          <p>We work with small and growing businesses across industries, and we're especially useful to service businesses managing lots of customers, bookings and follow-up. If your week is full of admin and “I'll get to that later”, you're in the right place.</p>
+        </div>
+
+        <div class="who-grid">
+          <div class="industries">
+            <article class="industry"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 14 16 5l11 9v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V14Z"/><path d="M12 28V18h8v10"/></svg><span>Home services</span></article>
+            <article class="industry"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="5" width="20" height="22" rx="3"/><path d="M16 11v10M11 16h10"/></svg><span>Healthcare &amp; clinics</span></article>
+            <article class="industry"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 27h22M7 27V9l9-4v22M25 27V14l-9-5"/><path d="M11 11h1M11 16h1M11 21h1M20 17h1M20 22h1"/></svg><span>Property management</span></article>
+            <article class="industry"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 27V12l10-7 10 7v15H6Z"/><path d="M12 27v-8h8v8M10 14h2M20 14h2"/></svg><span>Real estate</span></article>
+            <article class="industry"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="22" height="15" rx="3"/><path d="M11 10V7a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3v3M5 17h22"/></svg><span>Professional services</span></article>
+            <article class="industry"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 27V8h14v19M19 14h8v13M5 27h24"/><path d="M9 12h3M9 17h3M9 22h3"/></svg><span>Local &amp; independent</span></article>
+          </div>
+
+          <aside class="fit-card">
+            <p class="mono">A good fit if…</p>
+            <ul>
+              <li><span class="check" aria-hidden="true"></span>You spend hours every week on repetitive admin.</li>
+              <li><span class="check" aria-hidden="true"></span>Customer messages and follow-ups slip through.</li>
+              <li><span class="check" aria-hidden="true"></span>Spreadsheets are doing more work than they should.</li>
+              <li><span class="check" aria-hidden="true"></span>You want to show up online but never have the time.</li>
+              <li><span class="check" aria-hidden="true"></span>You know AI could help, but don't know where to start.</li>
+            </ul>
+            <p class="fit-note">Not exclusive. If your business runs on repeat tasks and customer relationships, we can help.</p>
+          </aside>
+        </div>
+        <div class="section-more"><a class="text-link" href="who.html">More on who we work with <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+
+
+    <section class="stories" id="stories" aria-labelledby="stories-title">
+      <div class="wrap">
+        <div class="stories-head">
+          <div><p class="kicker"><span>06</span>Client stories</p><h2 id="stories-title">The work speaks. <em>The people we work with will too.</em></h2></div>
+          <p>Two recent projects — one set of app automations, one custom equipment CRM. Open either story to see what we built.</p>
+        </div>
+
+        <div class="story-grid two">
+          <a class="story-link" href="case-study-loop-travel.html" aria-label="Read The Loop Travel App case study">
+            <figure class="story-card">
+              <span class="story-mark" aria-hidden="true">“</span>
+              <blockquote>Meridian Growth Partners built out great automation sequences for our app, including newsletter and user confirmation.</blockquote>
+              <figcaption><span class="story-client"><img class="story-logo" src="assets/logos/the-loop-travel-app.png" alt="" /><span><strong>The Loop Travel App</strong><small>Travel app · Automation</small></span></span><span class="story-open">Read breakdown <span aria-hidden="true">↗</span></span></figcaption>
+            </figure>
+          </a>
+          <a class="story-link" href="case-study-district-medical.html" aria-label="Read District Medical Rentals case study">
+            <figure class="story-card">
+              <span class="story-mark" aria-hidden="true">“</span>
+              <blockquote>Meridian Growth Partners automated several time-consuming, repetitive processes with a custom AI-assisted CRM — from invoices and rental agreements to equipment tracking and customer follow-ups. It gave us time to better do what we do best.</blockquote>
+              <figcaption><span class="story-client"><img class="story-logo" src="assets/logos/district-medical-rentals.png" alt="" /><span><strong>District Medical Rentals</strong><small>Medical equipment · Custom CRM</small></span></span><span class="story-open">Read breakdown <span aria-hidden="true">↗</span></span></figcaption>
+            </figure>
+          </a>
+        </div>
+
+        <div class="stories-foot">
+          <p><span class="mono">In their words.</span> Quotes and project details supplied by the businesses.</p>
+          <div class="stories-links"><a class="text-link" href="contact.html">Ask us for references <span aria-hidden="true">↗</span></a><a class="text-link" href="stories.html">See both client stories <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="community" id="community" aria-labelledby="community-title">
+      <div class="wrap community-grid">
+        <div class="community-copy">
+          <p class="kicker"><span>07</span>Free community sessions</p>
+          <h2 id="community-title">Free AI build sessions. <em>Online, sometimes in person.</em></h2>
+          <p>We do free stuff all the time. If you want to learn for free and grow, join a session — bring a real workflow from your business and see how AI and automation could simplify it. No pitch, no prep, no cost.</p>
+          <ul class="community-points">
+            <li><span class="point-no">01</span><span>Virtual sessions, plus in-person meetups when we can.</span></li>
+            <li><span class="point-no">02</span><span>Free to attend. No ticket, no upsell.</span></li>
+            <li><span class="point-no">03</span><span>For owners, teams and the simply curious.</span></li>
+          </ul>
+          <a class="text-link community-more" href="community.html">See how sessions work <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="community-card-wrap">
+          <div class="note-card note-one" aria-hidden="true">“What could AI actually do for my business?”</div>
+          <div class="note-card note-two" aria-hidden="true">“Do I need to replace my current tools?”</div>
+          <article class="session-card">
+            <div class="session-top"><span class="mono">Free · Online + in person</span><span class="session-stamp">Free</span></div>
+            <p class="mono">Next AI build session</p>
+            <h3>Learn for free.<br />Build something useful.</h3>
+            <p>Bring a question. We'll map a real workflow live and show what AI, automation or content could do next.</p>
+            <div class="session-meta"><span>Virtual · sometimes in person</span><span>New dates monthly</span></div>
+            <form class="alerts-form session-form" id="alerts-form">
+              <label class="field" for="alerts-email"><span>Your email</span><input id="alerts-email" name="email" type="email" autocomplete="email" placeholder="you@company.com" required /></label>
+              <button class="btn btn-dark" type="submit">Send me the next date <span class="arrow" aria-hidden="true">↗</span></button>
+            </form>
+            <p class="alerts-note session-note">Only session dates. No newsletter. Unsubscribe any time.</p>
+            <div class="alerts-success session-success" id="alerts-success" hidden>
+              <span class="success-mark" aria-hidden="true">✓</span>
+              <h3>You're on the list.</h3>
+              <p>We'll email you the next free AI build session date, online or in person.</p>
+              <button class="text-link" type="button" data-reset-alerts>Use another email <span aria-hidden="true">↗</span></button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap why" id="why" aria-labelledby="why-title">
+      <div class="section-head">
+        <p class="kicker"><span>08</span>Why work with us</p>
+        <h2 id="why-title">Practical, <em>not complicated.</em></h2>
+        <p class="section-intro">We aren't here to sell you complicated software or unnecessary services. We want to understand how your business works, find what's slowing it down and build something useful.</p>
+      </div>
+
+      <div class="why-grid">
+        <article class="why-tile why-large">
+          <span class="mono">The point of all this</span>
+          <h3>Your time is the point.</h3>
+          <p>Our goal is to eliminate unnecessary work so you can focus on the parts of the business that need you.</p>
+          <div class="time-orbit" aria-hidden="true"><span>more</span><span>time</span><span>for</span><span>what</span><span>matters</span></div>
+        </article>
+        <article class="why-tile"><span class="tile-no">01</span><h3>Practical, not complicated.</h3><p>Solutions that are easy to understand, easy to use and built for the real world.</p></article>
+        <article class="why-tile why-blue"><span class="tile-no">02</span><h3>Built around your business.</h3><p>We adapt systems to your actual workflows, not the other way around.</p></article>
+        <article class="why-tile why-peach"><span class="tile-no">03</span><h3>More than just AI.</h3><p>We combine operational automation with content and social media — because growth needs both.</p></article>
+        <article class="why-tile"><span class="tile-no">04</span><h3>We handle implementation.</h3><p>We don't just tell you what tools to use. We help build and implement them.</p></article>
+      </div>
+      <div class="section-more"><a class="text-link" href="why.html">More on how we work <span aria-hidden="true">↗</span></a></div>
+    </section>
+
+    <section class="section wrap faq" id="faq" aria-labelledby="faq-title">
+      <div class="faq-layout">
+        <div class="faq-intro">
+          <p class="kicker"><span>09</span>Questions</p>
+          <h2 id="faq-title">A few things <em>people ask.</em></h2>
+          <p>No hard sell. Just clear answers.</p>
+          <div class="faq-cta">
+            <p>Still wondering if it's a fit?</p>
+            <a class="text-link" href="contact.html">Talk to a human <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="faq-list" id="faq-list">
+          <article class="faq-item is-open">
+            <button type="button" aria-expanded="true"><span class="faq-index">01</span><span>Do I need to understand AI?</span><i aria-hidden="true"></i></button>
+            <div class="faq-answer"><p>No. We start with how your business works, not the technology. You tell us where the friction is; we handle the tools and explain what matters in plain English.</p></div>
+          </article>
+          <article class="faq-item">
+            <button type="button" aria-expanded="false"><span class="faq-index">02</span><span>Will this replace my team?</span><i aria-hidden="true"></i></button>
+            <div class="faq-answer"><p>No. The goal is to take repetitive work off their plate so they can spend more time with customers and on the parts of the job that need a person. You stay in control of the decisions.</p></div>
+          </article>
+          <article class="faq-item">
+            <button type="button" aria-expanded="false"><span class="faq-index">03</span><span>What if my current tools don't connect?</span><i aria-hidden="true"></i></button>
+            <div class="faq-answer"><p>That's common. We map what you already use, connect what can be connected and build custom where needed. You shouldn't have to replace everything to see an improvement.</p></div>
+          </article>
+          <article class="faq-item">
+            <button type="button" aria-expanded="false"><span class="faq-index">04</span><span>How long does a project take?</span><i aria-hidden="true"></i></button>
+            <div class="faq-answer"><p>It depends on the scope. We like to start with one useful workflow, prove it works and build from there. Before anything begins, you'll have a clear picture of what's included.</p></div>
+          </article>
+          <article class="faq-item">
+            <button type="button" aria-expanded="false"><span class="faq-index">05</span><span>Do you work with a specific industry?</span><i aria-hidden="true"></i></button>
+            <div class="faq-answer"><p>No. We work with small and growing businesses across industries. If your week is full of repeat tasks and customer communication, there's probably something we can simplify.</p></div>
+          </article>
+          <article class="faq-item">
+            <button type="button" aria-expanded="false"><span class="faq-index">06</span><span>What does it cost?</span><i aria-hidden="true"></i></button>
+            <div class="faq-answer"><p>Every business is different, so we scope first and give you a fixed proposal before work starts. The initial conversation is free, with no obligation to go further.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <p class="kicker"><span>Let's talk</span></p>
+          <h2 id="contact-title">You focus on what you do best. <em>We'll help take care of the rest.</em></h2>
+          <p>Whether you want to automate repetitive tasks, simplify customer communication, improve your operations or build a stronger online presence — let's figure out what makes sense for your business.</p>
+          <div class="contact-details">
+            <div><span class="mono">Prefer email?</span><a href="mailto:hello@meridiangrowthpartners.llc">hello@meridiangrowthpartners.llc</a></div>
+            <div><span class="mono">Not ready for a call?</span><a href="community.html">Join a community session <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <p class="free-note"><span class="check" aria-hidden="true"></span>Initial consultation is free. No obligation, no pressure to commit.</p>
+          <p class="contact-kicker">No pitch decks. No jargon. Just a conversation.</p>
+        </div>
+
+        <div class="contact-form-card">
+          <form class="contact-form" id="contact-form">
+            <div class="form-head"><span class="mono">Start here</span><span class="mono">01 / 01</span></div>
+            <h3>Tell us what's taking up your time.</h3>
+            <div class="form-row">
+              <label class="field"><span>Your name</span><input name="name" type="text" autocomplete="name" placeholder="Sam Taylor" required /></label>
+              <label class="field"><span>Business</span><input name="business" type="text" autocomplete="organization" placeholder="Taylor & Co." /></label>
+            </div>
+            <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" placeholder="sam@yourbusiness.com" required /></label>
+            <label class="field"><span>What would you like to simplify?</span><textarea name="message" rows="3" placeholder="Invoices, follow-ups, bookings, content… we're listening."></textarea></label>
+            <fieldset class="interest-field"><legend>I'm interested in</legend>
+              <label><input type="radio" name="interest" value="AI systems" checked /><span>AI systems</span></label>
+              <label><input type="radio" name="interest" value="Content & social" /><span>Content &amp; social</span></label>
+              <label><input type="radio" name="interest" value="Both" /><span>Both</span></label>
+              <label><input type="radio" name="interest" value="Not sure yet" /><span>Not sure yet</span></label>
+            </fieldset>
+            <button class="btn btn-dark form-submit" type="submit">Let's talk <span class="arrow" aria-hidden="true">↗</span></button>
+            <p class="form-note">The initial conversation is free. We'll reply personally. No sequences, no newsletters.</p>
+          </form>
+          <div class="form-success" id="form-success" role="status" aria-live="polite" hidden>
+            <span class="success-mark" aria-hidden="true">✓</span>
+            <p class="mono">Message received</p>
+            <h3>Thanks. We'll be in touch.</h3>
+            <p>We'll read your note and come back with a time to talk.</p>
+            <div class="success-next">
+              <p class="mono">What happens next</p>
+              <ol><li><span>01</span>We read your note.</li><li><span>02</span>We reply with a time to talk.</li><li><span>03</span>No deck required.</li></ol>
+            </div>
+            <button class="text-link" type="button" data-reset-form>Send another note <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="services.html" aria-label="Meridian Growth Partners — What we do">
+          <svg class="brand-mark" viewBox="0 0 38 24" fill="none" aria-hidden="true"><rect x="1" y="3" width="22" height="18" rx="9" stroke="currentColor" stroke-width="1.6"/><rect x="15" y="3" width="22" height="18" rx="9" stroke="var(--orange)" stroke-width="1.6"/><circle cx="19" cy="12" r="3" fill="var(--lime)"/></svg>
+          <span class="brand-name">Meridian Growth Partners</span>
+        </a>
+        <p>AI systems that handle the busywork.<br />Content that brings in customers.</p>
+      </div>
+      <div class="footer-col">
+        <p class="mono">Explore</p>
+        <a href="index.html">Home</a><a href="services.html">What we do</a><a href="automation.html">Automation</a><a href="custom.html">Custom solutions</a><a href="process.html">How it works</a><a href="work.html">Work</a>
+      </div>
+      <div class="footer-col">
+        <p class="mono">Company</p>
+        <a href="who.html">Who we work with</a><a href="why.html">Why us</a><a href="stories.html">Client stories</a><a href="case-study-loop-travel.html">Loop case study</a><a href="case-study-district-medical.html">District case study</a><a href="community.html">Community</a><a href="community.html#session-alerts">Session alerts</a><a href="index.html#faq">Common questions</a>
+      </div>
+      <div class="footer-col footer-contact">
+        <p class="mono">Say hello</p>
+        <a href="mailto:hello@meridiangrowthpartners.llc">hello@meridiangrowthpartners.llc</a>
+        <a href="contact.html" class="footer-contact-link">Start a conversation <span aria-hidden="true">↗</span></a>
       </div>
     </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section id="process" class="process">
-    <div class="section-label">How We Work</div>
-    <h2 class="section-heading">A rigorous, <em>proven</em> process</h2>
-
-    <div class="process-grid">
-      <div class="process-step">
-        <div class="process-step-num">01</div>
-        <div class="process-step-tag">Discovery</div>
-        <h3 class="process-step-title">Deep Diagnostic</h3>
-        <p class="process-step-body">We spend the first two weeks immersed in your business — studying your pipeline, your team, your market, and your competitors — to build an accurate picture of where growth is being left on the table.</p>
-      </div>
-      <div class="process-step">
-        <div class="process-step-num">02</div>
-        <div class="process-step-tag">Strategy</div>
-        <h3 class="process-step-title">Growth Blueprint</h3>
-        <p class="process-step-body">We translate the diagnostic into a prioritized roadmap: which markets, which channels, which partnerships, which systems. Backed by data, not guesswork.</p>
-      </div>
-      <div class="process-step">
-        <div class="process-step-num">03</div>
-        <div class="process-step-tag">Execution</div>
-        <h3 class="process-step-title">Embedded Activation</h3>
-        <p class="process-step-body">We don't hand over a deck and disappear. Our stays engaged and executes the work that  moves things forward.</p>
-      </div>
-      <div class="process-step">
-        <div class="process-step-num">04</div>
-        <div class="process-step-tag">Scale</div>
-        <h3 class="process-step-title">System & Handoff</h3>
-        <p class="process-step-body">Every engagement ends with a simple self-sustaining system. Keep the growth engine running after our engagement ends. </p>
-      </div>
+    <div class="wrap footer-base">
+      <p>© 2026</p>
+      <p>AI systems + content. One practical partner.</p>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
     </div>
-  </section>
-
-  <!-- RESULTS -->
-  <section id="results" class="results">
-    <div>
-      <div class="section-label">Results</div>
-      <h2 class="section-heading">Numbers that <em>matter</em></h2>
-      <p style="font-size:0.92rem; color:var(--ink-mid); font-weight:300; line-height:1.8; margin-top:1.5rem; max-width:40ch;">
-        Our engagements are measured by one thing: revenue impact. These figures are drawn from clients across SaaS, professional services, B2C, and B2B companies over the last five years.
-      </p>
-      <a href="#contact" class="btn-primary" style="display:inline-block; margin-top:2.5rem;">Let's Talk</a>
-    </div>
-
-    <div class="results-stats">
-      <div class="stat-box">
-        <div class="stat-box-num">$<span>60</span>M</div>
-        <div class="stat-box-label">Revenue Influenced</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-box-num"><span>68</span>%</div>
-        <div class="stat-box-label">Avg Pipeline Increase</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-box-num"><span>94</span>%</div>
-        <div class="stat-box-label">Client Retention Rate</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-box-num"><span>4.1</span>×</div>
-        <div class="stat-box-label">Average ROI</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TESTIMONIAL -->
-  <section class="testimonials">
-    <div class="testimonials-inner">
-      <div class="section-label">Client Voices</div>
-      <blockquote>“Meridian didn’t just build us a website, they helped us start getting and closing real leads. 
-        Within a few weeks we were seeing growth like never before. These are the people you call when you’re ready for growth.”
-      </blockquote>
-      <div class="quote-rule"></div>
-      <div class="quote-author">Kenneth Lee, Sweathouz Wellness Group</div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section id="contact" class="cta">
-    <div class="section-label">Get Started</div>
-    <h2 class="section-heading">Ready to <em>grow?</em></h2>
-    <p class="cta-sub">Let's talk about where your business is today and where you want it to be. No pitch — just a conversation.</p>
-    <div class="cta-actions">
-      <a href="https://calendly.com/offin-joel/30min" class="btn-light">Schedule a Discovery Call</a>
-      <a href="mailto:hello@nexuspartners.com" class="btn-outline-light">Send a Brief</a>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer>
-    <a href="#" class="footer-logo">Meridian Growth Partners</a>
-    <ul class="footer-links">
-      <li><a href="#services">Services</a></li>
-      <li><a href="#process">Process</a></li>
-      <li><a href="#results">Results</a></li>
-      <li><a href="mailto:hello@nexuspartners.com">Contact</a></li>
-    </ul>
-    <span class="footer-copy">© 2026 Meridian Growth Partners</span>
   </footer>
 
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
 </body>
 </html>
