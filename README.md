@@ -32,6 +32,8 @@ The agency is **Meridian Growth Partners**. The two-ring mark remains a placehol
 
 ![Contact page](preview/contact-page.jpg)
 
+![Confirmation page](preview/thank-you.jpg)
+
 ![Community signup](preview/community-section.jpg)
 
 ![Community page](preview/community-page.jpg)
