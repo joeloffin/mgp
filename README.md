@@ -2,7 +2,7 @@
 
 A complete website for **Meridian Growth Partners**, combining **AI systems and business automation** with **video and social content**. The site explains the offer in plain English, makes the possibilities tangible, and makes AI feel approachable. Typography uses the original **Geist / Geist Mono** system.
 
-The agency is **Meridian Growth Partners**. The two-ring mark remains a placeholder until a final logo is supplied. Two approved client stories — The Loop Travel App and District Medical Rentals — are live, with the remaining work slots clearly marked.
+The agency is **Meridian Growth Partners**. The two-ring mark remains a placeholder until a final logo is supplied. Two approved client stories — The Loop Travel App and District Medical Rentals — are live.
 
 ## Preview
 
@@ -60,7 +60,7 @@ Open <http://127.0.0.1:4174>. No build step and no external dependencies.
 - `stories.html` — previous-client and testimonial framework.
 - `contact.html` — dedicated contact page with the brief form and next steps.
 - `404.html` — custom not-found page with a directory of every route.
-- `work.html` — selected work with two live case studies and two open project slots.
+- `work.html` — selected work with two live case studies.
 - `case-study-loop-travel.html` — The Loop Travel App automation case study.
 - `case-study-district-medical.html` — District Medical Rentals CRM case study.
 - `DESIGN.md` — the full design system, component rules and content/claims policy.
@@ -72,7 +72,6 @@ Open <http://127.0.0.1:4174>. No build step and no external dependencies.
 - One-at-a-time FAQ accordion.
 - Contact form with intent preselection (AI systems, content, free consultation or community), success state and reset.
 - Email capture for free AI build-session dates, with confirmation and reset.
-- Work-filter tabs for AI & Business Systems and Content & Social Media.
 - Clickable client quotes that open full case-study breakdowns.
 - Active navigation states on the automation, custom, process and work pages.
 
@@ -81,7 +80,6 @@ Open <http://127.0.0.1:4174>. No build step and no external dependencies.
 This build avoids fake proof:
 
 - Two client stories use names, quotes and project details supplied for this site: The Loop Travel App and District Medical Rentals.
-- Remaining work slots are explicitly marked as awaiting client details.
 - Only the supplied The Loop Travel App and District Medical Rentals logos are used; no invented client marks.
 - The automation lab is labelled **Illustrative**.
 - `info@meridiangrowthpartners.llc` is an assumed contact address; replace it if the real inbox differs.
@@ -106,7 +104,7 @@ This build avoids fake proof:
 | `case-study-loop-travel.html` | The Loop Travel App case study |
 | `case-study-district-medical.html` | District Medical Rentals case study |
 | `styles.css` | Tokens, layout, components, responsive behaviour |
-| `script.js` | Menu, picker, FAQ, filters, form state |
+| `script.js` | Menu, picker, FAQ, form state |
 | `DESIGN.md` | Design system and copy rules |
 | `assets/fonts/` | Geist and Geist Mono source files (embedded in CSS) |
 | `assets/photos/` | Local demo photography for the content collages |
@@ -126,7 +124,7 @@ This build avoids fake proof:
 9. Why work with us: five practical promises.
 10. FAQ: six first-call questions.
 11. Contact: final promise, free-consultation note, contact form and human details.
-12. Work page: two live case studies plus two open project slots.
+12. Work page: two live case studies.
 13. Detail pages: services, automation, custom, process, community, who, why, stories and contact.
 
 
@@ -136,7 +134,6 @@ The content-card and short-form collages use local demo photography from Unsplas
 
 - [Woman taking a selfie at an outdoor cafe](https://unsplash.com/photos/young-woman-taking-a-selfie-at-outdoor-cafe-4zUKECo8q94) — Unsplash
 - [Woman filming with a ring light](https://unsplash.com/photos/a-woman-holding-a-cell-phone-in-front-of-a-light-VIQKDL6-TpU) — Unsplash
-- [Man filming with a camera](https://unsplash.com/photos/a-man-holding-a-camera-and-a-cell-phone-hz9CeXy6F2s) — Unsplash
 - [Coffee, camera and phone flat lay](https://www.pexels.com/photo/photo-of-coffee-analog-camera-and-smartphone-spread-out-on-a-map-16048053/) — Pexels
 
 

@@ -306,7 +306,7 @@ A case-study page opens with the split `subpage-hero`: client name on the left, 
 **Claims policy**
 - No invented client names, logos, results or testimonials.
 - No fabricated metrics or “hours saved” promises.
-- Two case studies are live; remaining work slots are labelled placeholders until real material is supplied.
+- Two case studies are live. The Work page no longer carries open project slots.
 - The automation section is explicitly labelled illustrative.
 - The community session is described as free, virtual and sometimes in person; no fabricated dates or speakers.
 - The free initial consultation is stated explicitly in the custom-solutions section, the contact section and the cost FAQ.
@@ -316,7 +316,7 @@ A case-study page opens with the split `subpage-hero`: client name on the left, 
 
 - Semantic landmarks, logical heading order, skip link.
 - All interactive controls are real buttons/links with visible focus rings.
-- FAQ uses `aria-expanded`; filters use `aria-pressed`.
+- FAQ uses `aria-expanded`.
 - Automation summary is an `aria-live` region and selection uses `aria-pressed`.
 - Form labels are always visible; interest radios are keyboard accessible.
 - Colour is never the only state signal (checks, plus/minus, labels reinforce it).
@@ -330,4 +330,4 @@ A case-study page opens with the split `subpage-hero`: client name on the left, 
 - The agency name is Meridian Growth Partners. The two-ring brand mark remains a placeholder until a final logo is supplied.
 - The contact email `info@meridiangrowthpartners.llc` is assumed; replace it if the real inbox differs.
 - The contact form is a front-end demonstration; connect it to a form endpoint before launch.
-- Portfolio cards are a ready framework: replace the `Project slot` fields, add a logo, screenshots/video, and verified outcomes.
+- Work cards link directly to the two approved case studies. Do not add placeholder project cards.
