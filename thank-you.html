@@ -56,7 +56,7 @@
         <p class="breadcrumb"><a href="index.html">Home</a><span>/</span>Thank you</p>
         <p class="kicker"><span id="thanks-kicker">Message received</span>Meridian Growth Partners</p>
         <h1 id="thanks-heading">Thanks.<br /><em>We've got it.</em></h1>
-        <p class="thanks-lede" id="thanks-copy">Your note is with us. We'll read it and come back with a time to talk — usually within one business day.</p>
+        <p class="thanks-lede" id="thanks-copy">Your note is with a real person.</p>
         <div class="thanks-actions">
           <a class="btn btn-dark" href="index.html">Back to the site <span class="arrow" aria-hidden="true">↗</span></a>
           <a class="text-link" id="thanks-secondary" href="work.html">See the work <span aria-hidden="true">↗</span></a>
@@ -66,18 +66,16 @@
 
       <div class="thanks-visual">
         <article class="thanks-ticket" aria-labelledby="thanks-title">
-          <div class="thanks-ticket-head"><span class="mono">Confirmation</span><span class="mono" id="thanks-label">Enquiry received</span></div>
+          <div class="thanks-ticket-head"><span class="mono">What's next</span><span class="mono">At a glance</span></div>
           <div class="thanks-check" aria-hidden="true">✓</div>
-          <p class="mono thanks-next-label">What happens next</p>
-          <h2 id="thanks-title">We'll be in touch.</h2>
-          <p id="thanks-detail">We'll read your note and reply personally. No sequences, no newsletters.</p>
+          <h2 id="thanks-title">Three small steps.</h2>
+          <p id="thanks-detail">No pressure. Just a conversation about the work.</p>
           <ol class="thanks-steps" id="thanks-steps">
-            <li><span>01</span><div><strong>We read your note.</strong><small>It lands with a real person, not a queue.</small></div></li>
-            <li><span>02</span><div><strong>We reply personally.</strong><small>Usually within one business day.</small></div></li>
-            <li><span>03</span><div><strong>We have a conversation.</strong><small>No deck, no pressure, no jargon.</small></div></li>
+            <li><span>01</span><div><strong>We read your note.</strong><small>We look at what you're dealing with.</small></div></li>
+            <li><span>02</span><div><strong>We reply with a time.</strong><small>Usually within one business day.</small></div></li>
+            <li><span>03</span><div><strong>We have a proper conversation.</strong><small>No deck required.</small></div></li>
           </ol>
-          <div class="thanks-ticket-foot"><span>Meridian Growth Partners</span><span id="thanks-foot-label">Website enquiry</span></div>
-        </article>
+                  </article>
       </div>
     </div>
   </main>
@@ -89,19 +87,16 @@
       const heading = document.getElementById('thanks-heading');
       heading.classList.add('is-session');
       heading.innerHTML = 'You\'re in.<br /><em>We\'ll send the date.</em>';
-      document.getElementById('thanks-copy').textContent = 'You are on the session alert list. We will email you the next free AI build session date, online or in person.';
+      document.getElementById('thanks-copy').textContent = 'Free to attend. Virtual, sometimes in person.';
       document.getElementById('thanks-kicker').textContent = 'Alert saved';
-      document.getElementById('thanks-label').textContent = 'Session alert received';
-      document.getElementById('thanks-foot-label').textContent = 'Session alert';
-      document.getElementById('thanks-title').textContent = 'You are on the list.';
-      document.getElementById('thanks-detail').textContent = 'We will email you the next free AI build session date. No newsletter, no pitch.';
+      document.getElementById('thanks-detail').textContent = 'No newsletter. Just the next date.';
       const secondary = document.getElementById('thanks-secondary');
       secondary.href = 'community.html';
       secondary.innerHTML = 'Explore community sessions <span aria-hidden="true">↗</span>';
       document.getElementById('thanks-steps').innerHTML = `
-        <li><span>01</span><div><strong>Your email is saved.</strong><small>Only for session dates and invitations.</small></div></li>
-        <li><span>02</span><div><strong>We send the next date.</strong><small>Online or in person, whichever is next.</small></div></li>
-        <li><span>03</span><div><strong>You join for free.</strong><small>No ticket, no pitch, no obligation.</small></div></li>`;
+        <li><span>01</span><div><strong>You get one email.</strong><small>As soon as the next session is confirmed.</small></div></li>
+        <li><span>02</span><div><strong>You choose a session.</strong><small>Online or in person.</small></div></li>
+        <li><span>03</span><div><strong>You join the session.</strong><small>No ticket. No obligation.</small></div></li>`;
     })();
   </script>
 
