@@ -328,6 +328,6 @@ A case-study page opens with the split `subpage-hero`: client name on the left, 
 - Static, dependency-free site: `index.html`, `work.html`, `styles.css`, `script.js`.
 - Fonts are self-hosted/embedded; no external runtime requests.
 - The agency name is Meridian Growth Partners. The two-ring brand mark remains a placeholder until a final logo is supplied.
-- The contact email `hello@meridiangrowthpartners.llc` is assumed; replace it if the real inbox differs.
+- The contact email `info@meridiangrowthpartners.llc` is assumed; replace it if the real inbox differs.
 - The contact form is a front-end demonstration; connect it to a form endpoint before launch.
 - Portfolio cards are a ready framework: replace the `Project slot` fields, add a logo, screenshots/video, and verified outcomes.

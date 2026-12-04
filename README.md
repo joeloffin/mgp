@@ -84,7 +84,7 @@ This build avoids fake proof:
 - Remaining work slots are explicitly marked as awaiting client details.
 - Only the supplied The Loop Travel App and District Medical Rentals logos are used; no invented client marks.
 - The automation lab is labelled **Illustrative**.
-- `hello@meridiangrowthpartners.llc` is an assumed contact address; replace it if the real inbox differs.
+- `info@meridiangrowthpartners.llc` is an assumed contact address; replace it if the real inbox differs.
 - The contact form and community email form are front-end only; connect them to endpoints before launch.
 
 ## Files
